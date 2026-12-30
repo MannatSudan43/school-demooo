@@ -1,0 +1,68 @@
+/* ===== 1. COLOURS: change these to re-theme ===== */
+:root{--river:#0b4f6c;--deep:#072f42;--chinar:#c2461f;--saffron:#f2a93b;--bg:#e9f1f4;--card:#fff;--ink:#12242e;--line:#d3e0e6}
+body.dark{--bg:#08171f;--card:#102833;--ink:#e6f0f4;--line:#244452}
+*{box-sizing:border-box;margin:0}
+body{font:16px Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.brand{font-family:Fraunces,Georgia,serif}
+button,input,select{font:inherit;color:inherit}
+.btn{border:0;border-radius:10px;padding:10px 18px;background:var(--chinar);color:#fff;cursor:pointer;box-shadow:0 5px 0 #7d2b11;transition:.15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #7d2b11}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #7d2b11}
+.btn.alt{background:var(--river);box-shadow:0 5px 0 var(--deep)}
+.btn.sm{padding:5px 10px;box-shadow:none;font-size:14px}
+input,select{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);width:100%}
+.hide{display:none!important}
+/* ===== 2. LOGIN PAGE ===== */
+#login{min-height:100vh;display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center;padding:24px;background:linear-gradient(150deg,var(--deep),var(--river));perspective:1100px}
+.hero{flex:1 1 380px;max-width:580px;color:#fff}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin-bottom:20px}
+.frame{position:relative;aspect-ratio:16/10;border:8px solid #fff;border-radius:14px;overflow:hidden;box-shadow:-18px 28px 40px #0008;transform:rotateY(10deg);transition:.5s;background:linear-gradient(#9fd3ee 55%,#4d8b5b 55%)}
+.frame:hover{transform:none}
+.frame img,.frame svg{position:absolute;width:100%;height:100%;object-fit:cover}
+.box{flex:0 1 370px;background:var(--card);padding:28px;border-radius:18px;box-shadow:0 30px 50px #0007;display:grid;gap:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs button{padding:10px;border:1px solid var(--line);border-radius:10px;background:none;cursor:pointer}
+.tabs .on{background:var(--river);color:#fff}
+/* ===== 3. NAVBAR + SIDEBAR (shared by all pages) ===== */
+header{position:fixed;inset:0 0 auto;height:66px;z-index:5;display:flex;align-items:center;gap:12px;padding:0 14px;background:var(--deep);color:#fff;box-shadow:0 6px 16px #0004}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--saffron);color:var(--deep);display:grid;place-items:center;transform:rotate(-6deg);box-shadow:4px 4px 0 var(--chinar)}
+header input{max-width:300px;color:var(--ink)}
+.ico{background:none;border:0;color:#fff;cursor:pointer;padding:8px;border-radius:8px;transition:.2s}
+.ico:hover{background:#fff2;transform:translateY(-2px)}
+.drop{position:fixed;top:70px;right:12px;width:250px;background:var(--card);color:var(--ink);border-radius:12px;padding:10px;box-shadow:0 14px 30px #0005;display:grid;gap:6px}
+.drop button{text-align:left}
+aside{position:fixed;top:66px;bottom:0;left:0;width:220px;background:var(--river);padding:14px;overflow:auto;transition:.3s;z-index:4}
+aside a{display:block;color:#fff;padding:11px 14px;border-radius:10px;cursor:pointer;transition:.2s}
+aside a:hover{background:#fff2;transform:translateX(6px)}
+aside a.on{background:var(--saffron);color:var(--deep);font-weight:600;box-shadow:4px 4px 0 var(--chinar)}
+main{margin:66px 0 0 220px;padding:24px;transition:.3s}
+body.closed aside{transform:translateX(-100%)}
+body.closed main{margin-left:0}
+/* ===== 4. CONTENT ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:18px 0}
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 8px 0 var(--line),0 16px 24px #0001}
+.tilt{transition:transform .15s}
+.stat b{font:700 2.2rem Fraunces,Georgia,serif;display:block}
+.chart{display:flex;align-items:flex-end;gap:8%;height:210px;padding:20px 10px 0}
+.bar{flex:1;position:relative;background:var(--river);text-align:center;font-size:13px;transition:.2s}
+.bar:hover{background:var(--chinar)}
+.bar:before{content:"";position:absolute;left:5px;right:-5px;top:-8px;height:8px;background:var(--saffron);transform:skewX(-45deg)}
+.bar span{position:absolute;top:100%;left:0;right:0}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}
+tbody tr:hover{background:#f2a93b22}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.row input{flex:1 1 140px}
+@media(max-width:760px){main{margin-left:0;padding:14px}aside{transform:translateX(-100%)}body.open aside{transform:none}header input{min-width:0}.brand span:last-child,#who{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== 5. BACKGROUND PHOTO AND CREST ===== */
+/* Put your building photo at images/school.jpg. Until then the crest is shown. */
+#login{background:linear-gradient(150deg,#072f42e0,#0b4f6c99),var(--photo,url("../images/school.jpg")) center/cover,url("../images/logo.png") center/340px,var(--deep)}
+.hero{text-align:center}
+.crest{width:min(300px,70%);display:block;margin:0 auto 12px;filter:drop-shadow(-14px 22px 18px #0009);transform:rotateY(18deg);transition:.5s}
+.crest:hover{transform:scale(1.06)}
+.hero p{font-size:1.3rem;margin-bottom:18px}
+.logo{width:44px;height:48px;object-fit:contain;background:none;box-shadow:none;transform:none}
+#app{min-height:100vh;background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 86%,transparent)),var(--photo,url("../images/school.jpg")) center/cover fixed,url("../images/logo.png") center/420px no-repeat fixed}
