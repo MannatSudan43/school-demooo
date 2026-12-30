@@ -3,29 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chenab Valley Public School</title>
+<title>Welcome | Chenab Valley Public School</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/theme.css">
 </head>
 <body>
-<section id="login">
+<section id="login" aria-labelledby="school-title">
   <div class="hero">
-    <h1>Chenab Valley Public School</h1>
-    <img class="crest" src="images/logo.png" alt="School crest: Empowerment through education">
-    <p>Empowerment through education</p>
-    <label class="btn">Change background photo<input type="file" accept="image/*" class="hide" onchange="setBackground(this.files[0])"></label>
+    <div class="hero-heading">
+      <img class="crest" src="../logo.png" alt="Chenab Valley Public School crest">
+      <div>
+        <p class="eyebrow">Learn. Belong. Become.</p>
+        <h1 id="school-title">Chenab Valley Public School</h1>
+      </div>
+    </div>
+    <p class="school-copy">At Chenab Valley Public School, learning is about more than lessons. We encourage students to build knowledge, confidence, and curiosity in a welcoming school community—preparing them for what comes next.</p>
+    <div class="school-values" aria-label="Our values">
+      <span>Curiosity</span>
+      <span>Confidence</span>
+      <span>Community</span>
+    </div>
+    <p class="motto">Empowerment through education</p>
   </div>
-  <form class="box" onsubmit="login(event)">
-    <h2>Sign in</h2>
+  <form class="box" id="portal-login" onsubmit="login(event)" aria-labelledby="portal-title">
+    <div class="portal-heading">
+      <p class="eyebrow">Student &amp; teacher access</p>
+      <h2 id="portal-title">Welcome to your portal</h2>
+      <p class="form-intro">Sign in to continue to your school dashboard.</p>
+    </div>
     <div class="tabs">
       <button type="button" class="on" onclick="setRole('Student',this)">Student login</button>
       <button type="button" onclick="setRole('Teacher',this)">Teacher login</button>
     </div>
-    <input id="user" placeholder="User ID" required>
-    <input id="pass" type="password" placeholder="Password" required>
+    <label class="field-label" for="user">User ID</label>
+    <input id="user" name="username" autocomplete="username" placeholder="Enter your user ID" required>
+    <label class="field-label" for="pass">Password</label>
+    <input id="pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
     <button class="btn" id="go">Log in as student</button>
-    <small>Demo: student / 1234 or teacher / 1234</small>
+    <small class="demo-hint">Demo access: student / 1234 or teacher / 1234</small>
     <small id="err" style="color:var(--chinar)" role="alert"></small>
   </form>
 </section>
@@ -33,7 +49,7 @@
 <div id="app" class="hide">
   <header>
     <button class="ico" aria-label="Menu" onclick="document.body.classList.toggle(innerWidth>760?'closed':'open')">☰</button>
-    <div class="brand"><img class="logo" src="images/logo.png" alt=""><span>Chenab Valley Public School</span></div>
+    <div class="brand"><img class="logo" src="../logo.png" alt=""><span>Chenab Valley Public School</span></div>
     <input id="search" type="search" placeholder="Search this page" oninput="render()">
     <button class="ico" aria-label="Notifications" onclick="menu('notes')">🔔</button>
     <button class="ico" aria-label="Profile" onclick="menu('prof')">👤 <span id="who"></span></button>
@@ -48,8 +64,8 @@
   <main id="main"></main>
 </div>
 
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
-<script src="js/motion.js"></script>
+<script src="../javascript/data.js"></script>
+<script src="../javascript/app.js"></script>
+<script src="../javascript/motion.js"></script>
 </body>
 </html>
