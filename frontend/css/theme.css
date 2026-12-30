@@ -5,7 +5,7 @@ body,h1,h2,h3,.brand,.stat b{font-family:-apple-system,BlinkMacSystemFont,"SF Pr
 h1,h2,h3,.stat b{letter-spacing:-.025em}
 
 /* Login */
-#login{gap:64px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 94%,transparent)),var(--photo,url("../images/school.jpg")) center/cover,var(--bg)}
+#login{gap:64px;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 82%,transparent),color-mix(in srgb,var(--bg) 94%,transparent)),var(--bg)}
 .hero{color:var(--ink)}
 .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05}
 .hero p{opacity:.65}
@@ -53,3 +53,79 @@ tbody tr:hover{background:#0071e310}
 @keyframes rise{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
 @media(max-width:760px){main{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* School welcome and portal sign-in */
+#login{
+  display:grid;
+  min-height:100vh;
+  min-height:100svh;
+  grid-template-columns:minmax(0,1.15fr) minmax(320px,420px);
+  align-content:center;
+  gap:clamp(36px,8vw,112px);
+  padding:clamp(28px,6vw,88px);
+  background:
+    radial-gradient(ellipse at 12% 16%,#dcebf4aa,transparent 42%),
+    linear-gradient(120deg,#f8fafc 0%,#edf4f7 55%,#f6f7f9 100%);
+}
+.hero{text-align:left;max-width:680px}
+.hero-heading{display:flex;align-items:center;gap:22px;margin-bottom:24px}
+.hero .crest{
+  flex:0 0 auto;
+  width:clamp(88px,9vw,112px);
+  max-width:none;
+  margin:0;
+  padding:5px;
+  border:1px solid #ffffffc9;
+  border-radius:24px;
+  background:#fff;
+  box-shadow:0 16px 38px #1231461c;
+  filter:none;
+}
+.eyebrow{
+  margin:0 0 10px;
+  color:var(--blue);
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.09em;
+  line-height:1.4;
+  text-transform:uppercase;
+}
+.hero h1{max-width:none;margin:0;font-size:clamp(2.4rem,3.8vw,3.2rem);line-height:1.04}
+.hero .school-copy{max-width:58ch;margin:0;color:#46545c;font-size:1.08rem;line-height:1.75;opacity:1}
+.school-values{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 18px}
+.school-values span{
+  padding:8px 13px;
+  border:1px solid #dce5eb;
+  border-radius:999px;
+  background:#ffffffa8;
+  color:#33434d;
+  font-size:.88rem;
+  font-weight:600;
+}
+.hero .motto{margin:0 0 18px;color:#62717a;font-size:.94rem;font-weight:600;opacity:1}
+.box{width:100%;gap:13px}
+.portal-heading h2{margin:0;font-size:clamp(1.7rem,3vw,2.1rem);line-height:1.15}
+.box .form-intro{margin:9px 0 4px;color:#68757d;line-height:1.5}
+.box .eyebrow{margin-bottom:9px}
+.tabs{margin:2px 0 3px}
+.box .field-label{margin-bottom:-7px;font-size:.86rem;font-weight:600}
+.box input{min-height:48px}
+.box #go{width:100%;margin-top:5px;min-height:48px}
+.demo-hint{margin-top:2px;color:#68757d;line-height:1.5}
+#err{min-height:0}
+@media(max-width:760px){
+  #login{grid-template-columns:minmax(0,1fr);align-content:start;gap:30px;padding:32px 22px}
+  .hero{max-width:560px}
+  .hero-heading{gap:18px}
+  .hero .crest{width:96px;border-radius:19px}
+  .hero h1{font-size:clamp(2.35rem,9vw,3.4rem)}
+  .hero .school-copy{font-size:1rem}
+  .box{max-width:480px;justify-self:center;padding:28px}
+}
+@media(max-width:420px){
+  #login{padding:26px 16px}
+  .hero-heading{align-items:flex-start;gap:14px}
+  .hero .crest{width:78px;border-radius:16px}
+  .hero h1{font-size:2.15rem}
+  .box{padding:24px}
+}
