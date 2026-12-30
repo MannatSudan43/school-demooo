@@ -2,11 +2,6 @@
 const $=id=>document.getElementById(id);
 let role='Student',page='Dashboard',me;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-// Preview another background photo (lasts until the page is reloaded)
-function setBackground(file){
-  if(file)document.documentElement.style.setProperty('--photo',`url("${URL.createObjectURL(file)}")`);
-}
-
 function setRole(r,b){role=r;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('go').textContent='Log in as '+r.toLowerCase()}
 function login(e){
   e.preventDefault();
@@ -53,7 +48,7 @@ function mark(i){const r=DATA.Attendance[i];r[3]=r[3]==='Present'?'Absent':'Pres
 function saveName(){const v=$('nm').value.trim();if(v){me.name=v;$('who').textContent=v;$('pname').textContent=v+' ('+role+')'}}
 function csv(n){
   const [head,...rows]=DATA[n];
-  const out=[head,...rows.filter(r=>role!=='Student'||n==='Examinations'||r[0]===me.name)].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const out=[head,...rows.filter(r=>role!=='Student'||n==='Examinations'||r[0]===me.name)].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));a.download=n+'.csv';a.click();
 }
 /* 3D tilt on hover */
