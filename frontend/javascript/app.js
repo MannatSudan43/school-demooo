@@ -48,7 +48,7 @@ function mark(i){const r=DATA.Attendance[i];r[3]=r[3]==='Present'?'Absent':'Pres
 function saveName(){const v=$('nm').value.trim();if(v){me.name=v;$('who').textContent=v;$('pname').textContent=v+' ('+role+')'}}
 function csv(n){
   const [head,...rows]=DATA[n];
-  const out=[head,...rows.filter(r=>role!=='Student'||n==='Examinations'||r[0]===me.name)].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\\n');
+  const out=[head,...rows.filter(r=>role!=='Student'||n==='Examinations'||r[0]===me.name)].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/csv'}));a.download=n+'.csv';a.click();
 }
 /* 3D tilt on hover */
