@@ -57,12 +57,11 @@ tbody tr:hover{background:#f2a93b22}
 .row input{flex:1 1 140px}
 @media(max-width:760px){main{margin-left:0;padding:14px}aside{transform:translateX(-100%)}body.open aside{transform:none}header input{min-width:0}.brand span:last-child,#who{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* ===== 5. BACKGROUND PHOTO AND CREST ===== */
-/* Put your building photo at images/school.jpg. Until then the crest is shown. */
-#login{background:linear-gradient(150deg,#072f42e0,#0b4f6c99),var(--photo,url("../images/school.jpg")) center/cover,url("../images/logo.png") center/340px,var(--deep)}
+/* ===== 5. CREST AND PORTAL BACKGROUNDS ===== */
+#login{background:linear-gradient(150deg,#072f42e0,#0b4f6c99),url("../logo.png") center/340px,var(--deep)}
 .hero{text-align:center}
 .crest{width:min(300px,70%);display:block;margin:0 auto 12px;filter:drop-shadow(-14px 22px 18px #0009);transform:rotateY(18deg);transition:.5s}
 .crest:hover{transform:scale(1.06)}
 .hero p{font-size:1.3rem;margin-bottom:18px}
 .logo{width:44px;height:48px;object-fit:contain;background:none;box-shadow:none;transform:none}
-#app{min-height:100vh;background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 86%,transparent)),var(--photo,url("../images/school.jpg")) center/cover fixed,url("../images/logo.png") center/420px no-repeat fixed}
+#app{min-height:100vh;background:linear-gradient(color-mix(in srgb,var(--bg) 86%,transparent),color-mix(in srgb,var(--bg) 86%,transparent)),url("../logo.png") center/420px no-repeat fixed}
